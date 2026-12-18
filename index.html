@@ -1,99 +1,15 @@
-<!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#24212d">
-  <meta name="description" content="BizPilot AI — маркетинговый помощник для мастеров и студий красоты.">
-  <title>BizPilot AI — помощник beauty-бизнеса</title>
-  <link rel="stylesheet" href="/styles.css">
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="BizPilot AI — главная">
-      <span class="brand-mark">✦</span>
-      <span><b>BizPilot AI</b><small>BEAUTY BUSINESS ASSISTANT</small></span>
-    </a>
-    <span class="top-pill"><i></i> MVP · РАННИЙ ДОСТУП</span>
-  </header>
-
-  <main class="shell">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">ВАШ МАРКЕТОЛОГ НА КАЖДЫЙ ДЕНЬ</p>
-        <h1>Меньше рутины.<br><em>Больше клиентов.</em></h1>
-        <p class="hero-lead">Создавайте посты, акции и ответы клиентам для beauty-бизнеса — без сложных промптов и маркетингового опыта.</p>
-        <div class="hero-tags"><span>Для мастеров</span><span>Для студий</span><span>Для салонов</span></div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-card art-back"><span>✧</span><b>Ваш стиль</b><small>Узнаваемый голос бренда</small></div>
-        <div class="art-card art-front"><div class="art-spark">✦</div><small>ИДЕЯ ДНЯ</small><b>Покажите<br>свою работу</b><span class="art-line"></span><small>Контент, который помогает записаться</small></div>
-        <div class="art-orb"></div>
-      </div>
-    </section>
-
-    <div class="workspace">
-      <aside class="sidebar">
-        <p class="section-label">РАБОЧЕЕ ПРОСТРАНСТВО</p>
-        <button class="nav-item active" data-tool="post"><span>✎</span> Пост для соцсетей</button>
-        <button class="nav-item" data-tool="story"><span>▤</span> Идея для сторис</button>
-        <button class="nav-item" data-tool="promo"><span>✧</span> Акция и предложение</button>
-        <button class="nav-item" data-tool="calendar"><span>▦</span> Контент-план</button>
-        <button class="nav-item" data-tool="reply"><span>↗</span> Ответ клиенту</button>
-        <div class="sidebar-note">
-          <span class="note-icon">✦</span>
-          <b>Подсказка</b>
-          <p>Чем точнее вы опишете услугу, аудиторию и задачу, тем полезнее будет результат.</p>
-        </div>
-      </aside>
-
-      <section class="work-area">
-        <div class="work-heading">
-          <div><p class="eyebrow" id="tool-kicker">КОНТЕНТ-МАСТЕР</p><h2 id="tool-title">Создать пост</h2><p id="tool-description">Подготовьте публикацию, которая расскажет о вашей услуге и поможет получить запись.</p></div>
-          <span class="ai-badge">✦ AI ASSISTANT</span>
-        </div>
-
-        <form id="generator-form">
-          <div class="form-grid">
-            <label class="field"><span>Название студии или имя мастера</span><input id="business" maxlength="80" placeholder="Например, Beauty by Anna" value="Beauty Studio"></label>
-            <label class="field"><span>Ваша услуга</span><input id="service" maxlength="100" placeholder="Например, маникюр с покрытием" value="Маникюр с покрытием"></label>
-            <label class="field"><span>Для кого создаём?</span>
-              <select id="audience"><option>Новые клиенты</option><option>Постоянные клиенты</option><option>Все клиенты</option><option>Клиенты премиум-сегмента</option></select>
-            </label>
-            <label class="field"><span>Цель публикации</span>
-              <select id="goal"><option>Получить новые записи</option><option>Вернуть постоянных клиентов</option><option>Рассказать об услуге</option><option>Продать дополнительную услугу</option><option>Повысить доверие к мастеру</option></select>
-            </label>
-            <label class="field"><span>Стиль общения</span>
-              <select id="tone"><option>Дружелюбный и живой</option><option>Экспертный и полезный</option><option>Премиальный и сдержанный</option><option>Лёгкий и с юмором</option></select>
-            </label>
-            <label class="field"><span>Площадка</span>
-              <select id="platform"><option>ВКонтакте</option><option>Telegram</option><option>Универсальный текст</option></select>
-            </label>
-          </div>
-          <label class="field full"><span>Подробности и специальные условия <small>необязательно</small></span><textarea id="details" rows="3" maxlength="1200" placeholder="Например: свободные окошки в пятницу, новая палитра, адрес, цена, акция..."></textarea></label>
-          <div class="form-footer">
-            <span class="privacy-hint">✦ Не указывайте персональные данные клиентов.</span>
-            <button class="primary-btn" id="generate-btn" type="submit"><span>✦</span> Создать материал</button>
-          </div>
-        </form>
-
-        <section class="result-card" id="result-card" hidden>
-          <div class="result-head"><div><p class="eyebrow">ВАШ РЕЗУЛЬТАТ</p><h3 id="result-title">Готовый материал</h3></div><span class="result-status">Готово</span></div>
-          <div id="result-text" class="result-text" aria-live="polite"></div>
-          <div class="result-actions"><button class="secondary-btn" id="copy-btn">Копировать текст</button><button class="text-btn" id="regenerate-btn">↻ Создать ещё</button></div>
-          <p class="disclaimer">Проверьте факты, цены, условия акции и соответствие текста вашему бренду перед публикацией.</p>
-        </section>
-
-        <section class="history" id="history-section" hidden>
-          <div class="history-heading"><h3>Недавние материалы</h3><button class="text-btn" id="clear-history">Очистить</button></div>
-          <div id="history-list"></div>
-        </section>
-      </section>
-    </div>
-
-    <footer><span>© 2026 BizPilot AI</span><span>Создано для малого beauty-бизнеса</span><a href="/privacy.html">Конфиденциальность</a></footer>
-  </main>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/app.js" defer></script>
-</body>
-</html>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BizPilot AI</title><link rel="stylesheet" href="/styles.css"></head><body>
+<header><b>✦ BizPilot AI</b><span>BEAUTY BUSINESS ASSISTANT</span></header>
+<main><section class="hero"><small>ВАШ МАРКЕТОЛОГ НА КАЖДЫЙ ДЕНЬ</small><h1>Меньше рутины.<br><em>Больше клиентов.</em></h1><p>Создавайте посты, акции и ответы клиентам для beauty-бизнеса.</p></section>
+<section class="app"><nav><button class="active" data-tool="post">Пост для соцсетей</button><button data-tool="story">Идея для сторис</button><button data-tool="promo">Акция и предложение</button><button data-tool="calendar">Контент-план</button><button data-tool="reply">Ответ клиенту</button></nav>
+<div class="panel"><small>КОНТЕНТ-МАСТЕР</small><h2 id="title">Создать пост</h2><form id="form">
+<label>Название студии или имя мастера<input id="business" value="Beauty Studio" maxlength="80"></label>
+<label>Ваша услуга<input id="service" value="Маникюр с покрытием" maxlength="100" required></label>
+<label>Для кого создаём?<select id="audience"><option>Новые клиенты</option><option>Постоянные клиенты</option><option>Все клиенты</option></select></label>
+<label>Цель публикации<select id="goal"><option>Получить новые записи</option><option>Вернуть постоянных клиентов</option><option>Рассказать об услуге</option><option>Продать дополнительную услугу</option></select></label>
+<label>Стиль общения<select id="tone"><option>Дружелюбный и живой</option><option>Экспертный и полезный</option><option>Премиальный и сдержанный</option><option>Лёгкий и с юмором</option></select></label>
+<label>Площадка<select id="platform"><option>ВКонтакте</option><option>Telegram</option><option>Универсальный текст</option></select></label>
+<label class="wide">Подробности и специальные условия<textarea id="details" rows="3" maxlength="1200" placeholder="Например: свободные окна в пятницу, новая палитра..."></textarea></label>
+<button class="primary" type="submit" id="generate">✦ Создать материал</button></form>
+<section id="result" hidden><small>ВАШ РЕЗУЛЬТАТ</small><pre id="text"></pre><button id="copy">Копировать текст</button><span id="mode"></span></section></div></section></main>
+<footer>© 2026 BizPilot AI · Не указывайте персональные данные клиентов.</footer><script src="/app.js"></script></body></html>
